@@ -9,4 +9,4 @@ jobs:
       ref:
         branch: main
     inputs:
-      token: "%project.demoSecret%"
+      token: "%demoSecret%"
