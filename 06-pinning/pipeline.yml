@@ -5,7 +5,7 @@ jobs:
       repository: https://github.com/Linfar/reusable-pipelines-qa
       path: shared/checks.yml
       ref:
-        commit: REPLACE_WITH_PINNED_COMMIT
+        commit: 44f4b1805c496872bf9edb0c092b1668275095cf
     inputs:
       mode: strict
   byBranch:
