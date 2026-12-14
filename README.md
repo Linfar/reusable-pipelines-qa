@@ -15,3 +15,16 @@ Small, runnable YAML examples for TeamCity reusable Pipelines. Every case has a 
 9. [Status propagation](09-status-propagation/README.md)
 
 The `no-repository-access` failure intentionally references the private repository without credentials. It is expected to fail. Do not put credentials in these files.
+
+## Running the examples in the demo
+
+The demo has one shared `08 Failure Cases` pipeline and one shared `09 Status Propagation` pipeline. Push one case YAML to the matching pipeline, then start that pipeline. Run failure and status cases one at a time so their results remain easy to identify. From this repository's root:
+
+```sh
+teamcity pipeline push <failure-pipeline-id> 08-failures/cycle/pipeline.yml
+teamcity run start <failure-pipeline-id> --no-push
+teamcity pipeline push <status-pipeline-id> 09-status-propagation/failed/pipeline.yml
+teamcity run start <status-pipeline-id> --no-push
+```
+
+Find the two pipeline IDs in the demo's `Reusable Pipelines QA` project. Replace each YAML path with the case you want to run. The seven success examples each have their own pipeline. The private-source example and repository credential setup are documented in the private repository.

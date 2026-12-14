@@ -1,6 +1,13 @@
 # 8. Readable preparation failures
 
-These eight pipelines intentionally fail during reusable-definition preparation. Run them one at a time; preparation stops before application jobs start.
+Each YAML intentionally fails during reusable-definition preparation. The demo has one shared `08 Failure Cases` pipeline to stay within its Pipeline configuration limit. Push one case YAML to that pipeline and start it before selecting another case. From the public repository root:
+
+```sh
+teamcity pipeline push <failure-pipeline-id> 08-failures/cycle/pipeline.yml
+teamcity run start <failure-pipeline-id> --no-push
+```
+
+Find the pipeline ID in the demo's `Reusable Pipelines QA` project. Replace `cycle` with a case directory below. Preparation should stop before regular jobs start.
 
 - [Cycle A → B → A](cycle/README.md)
 - [Missing required input](missing-required-input/README.md)

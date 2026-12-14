@@ -2,6 +2,6 @@
 
 **Shows:** the source URL is not a supported GitHub or GitLab repository.
 
-**Run:** The source URL is not a supported GitHub or GitLab repository. Start the `08 Bad URL` pipeline.
+**Run:** Push `08-failures/bad-url/pipeline.yml` to the shared `08 Failure Cases` pipeline and start it. See [failure-case instructions](../README.md#8-readable-preparation-failures).
 
 **Expected result:** Preparation reports an unsupported reusable-definition source.
