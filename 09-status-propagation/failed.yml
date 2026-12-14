@@ -1,0 +1,15 @@
+version: 2
+jobs:
+  checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/status/failed.yml
+      ref:
+        branch: main
+  Publish:
+    dependencies:
+      - checks:
+          run-job-if-upstream-fails: true
+    steps:
+      - type: script
+        script-content: exit 1

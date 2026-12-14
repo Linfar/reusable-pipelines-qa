@@ -1,0 +1,16 @@
+version: 2
+inputs:
+  release:
+    default: b-default
+output-parameters:
+  bundle:
+    value: "%job.Inner.version%"
+jobs:
+  Inner:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/nested/c.yml
+      ref:
+        branch: main
+    inputs:
+      release: "%release%"

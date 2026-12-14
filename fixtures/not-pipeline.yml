@@ -1,0 +1,2 @@
+format: plain-yaml
+message: This is valid YAML, but it does not define a TeamCity Pipeline.

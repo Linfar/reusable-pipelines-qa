@@ -1,0 +1,21 @@
+version: 2
+jobs:
+  scan:
+    steps:
+      - type: script
+        script-content: echo "##teamcity[setParameter name='result' value='caller-scan']"
+  checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/scan.yml
+      ref:
+        branch: main
+    inputs:
+      mode: strict
+  Publish:
+    dependencies: [scan, checks]
+    steps:
+      - type: script
+        script-content: |
+          echo "Caller scan: %job.scan.result%"
+          echo "Reusable scan: %job.checks.summary%"

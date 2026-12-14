@@ -1,0 +1,8 @@
+version: 2
+jobs:
+  Long:
+    steps:
+      - type: script
+        script-content: |
+          echo "This job can be cancelled from the run view"
+          sleep 600

@@ -1,0 +1,8 @@
+version: 2
+jobs:
+  Checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: fixtures/not-pipeline.yml
+      ref:
+        branch: main

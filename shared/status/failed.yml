@@ -1,0 +1,6 @@
+version: 2
+jobs:
+  Test:
+    steps:
+      - type: script
+        script-content: exit 1

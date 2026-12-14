@@ -1,0 +1,11 @@
+version: 2
+jobs:
+  Setup:
+    steps:
+      - type: script
+        script-content: exit 1
+  Scan:
+    dependencies: [Setup]
+    steps:
+      - type: script
+        script-content: echo "This job should not start"

@@ -1,0 +1,15 @@
+version: 2
+jobs:
+  Checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/nested/b.yml
+      ref:
+        branch: main
+    inputs:
+      release: qa
+  Publish:
+    dependencies: [Checks]
+    steps:
+      - type: script
+        script-content: echo "Forwarded result is %job.Checks.bundle%"

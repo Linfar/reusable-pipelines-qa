@@ -1,0 +1,15 @@
+version: 2
+jobs:
+  Checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/checks.yml
+      ref:
+        branch: main
+    inputs:
+      mode: strict
+  Publish:
+    dependencies: [Checks]
+    steps:
+      - type: script
+        script-content: echo "Reusable result is %job.Checks.verdict%"

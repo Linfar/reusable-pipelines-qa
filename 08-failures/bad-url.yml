@@ -1,0 +1,6 @@
+version: 2
+jobs:
+  Checks:
+    uses:
+      repository: https://example.invalid/reusable-pipelines
+      path: shared/checks.yml

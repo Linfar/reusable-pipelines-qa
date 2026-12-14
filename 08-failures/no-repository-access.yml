@@ -1,0 +1,8 @@
+version: 2
+jobs:
+  PrivateChecks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-private-qa
+      path: shared/private-checks.yml
+      ref:
+        branch: main

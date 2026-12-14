@@ -1,0 +1,21 @@
+version: 2
+inputs:
+  mode:
+    default: quick
+    description: Select quick or strict checks.
+output-parameters:
+  verdict:
+    value: "%job.Test.verdict%"
+    description: Result returned by the shared tests.
+jobs:
+  Lint:
+    steps:
+      - type: script
+        script-content: echo "Lint passed in %mode% mode"
+  Test:
+    dependencies: [Lint]
+    steps:
+      - type: script
+        script-content: |
+          echo "Tests passed in %mode% mode"
+          echo "##teamcity[setParameter name='verdict' value='checks-%mode%-passed']"

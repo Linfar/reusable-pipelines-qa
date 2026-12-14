@@ -1,0 +1,20 @@
+version: 2
+jobs:
+  Build:
+    steps:
+      - type: script
+        script-content: echo "Caller build passed"
+  Checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/checks.yml
+      ref:
+        branch: main
+    inputs:
+      mode: strict
+    dependencies: [Build]
+  Publish:
+    dependencies: [Checks]
+    steps:
+      - type: script
+        script-content: echo "Published after strict checks"

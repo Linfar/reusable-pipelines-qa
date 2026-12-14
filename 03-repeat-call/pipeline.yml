@@ -1,0 +1,25 @@
+version: 2
+jobs:
+  lint:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/checks.yml
+      ref:
+        branch: main
+    inputs:
+      mode: strict
+  audit:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/checks.yml
+      ref:
+        branch: main
+    inputs:
+      mode: quick
+  Publish:
+    dependencies: [lint, audit]
+    steps:
+      - type: script
+        script-content: |
+          echo "Strict: %job.lint.verdict%"
+          echo "Quick: %job.audit.verdict%"

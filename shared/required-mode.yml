@@ -1,0 +1,9 @@
+version: 2
+inputs:
+  mode:
+    required: true
+jobs:
+  Check:
+    steps:
+      - type: script
+        script-content: echo "Mode is %mode%"

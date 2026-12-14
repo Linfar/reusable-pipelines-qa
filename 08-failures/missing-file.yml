@@ -1,0 +1,8 @@
+version: 2
+jobs:
+  Checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/does-not-exist.yml
+      ref:
+        branch: main

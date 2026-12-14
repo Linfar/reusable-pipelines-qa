@@ -1,0 +1,12 @@
+version: 2
+parameters:
+  outerOnly: caller-visible-value
+jobs:
+  Checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/secret-check.yml
+      ref:
+        branch: main
+    inputs:
+      token: "%project.demoSecret%"

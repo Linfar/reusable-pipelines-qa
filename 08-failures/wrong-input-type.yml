@@ -1,0 +1,10 @@
+version: 2
+jobs:
+  Checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/secret-check.yml
+      ref:
+        branch: main
+    inputs:
+      token: not-a-secret

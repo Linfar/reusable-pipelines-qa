@@ -1,0 +1,14 @@
+version: 2
+inputs:
+  mode:
+    default: quick
+output-parameters:
+  summary:
+    value: "%job.scan.result%"
+jobs:
+  scan:
+    steps:
+      - type: script
+        script-content: |
+          echo "Scanning in %mode% mode"
+          echo "##teamcity[setParameter name='result' value='reusable-scan-%mode%']"

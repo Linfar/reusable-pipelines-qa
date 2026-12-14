@@ -1,0 +1,13 @@
+version: 2
+inputs:
+  release:
+    default: c-default
+output-parameters:
+  version:
+    value: "%job.Finish.value%"
+jobs:
+  Finish:
+    steps:
+      - type: script
+        script-content: |
+          echo "##teamcity[setParameter name='value' value='C-finished-%release%']"

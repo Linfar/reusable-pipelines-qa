@@ -1,0 +1,10 @@
+version: 2
+jobs:
+  Checks:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/required-mode.yml
+      ref:
+        branch: main
+    inputs:
+      mdoe: strict

@@ -1,0 +1,8 @@
+version: 2
+jobs:
+  A:
+    uses:
+      repository: https://github.com/Linfar/reusable-pipelines-qa
+      path: shared/cycle-a.yml
+      ref:
+        branch: main
