@@ -10,9 +10,3 @@ jobs:
         branch: main
     inputs:
       token: "%demoSecret%"
-  Publish:
-    dependencies: [Checks]
-    steps:
-      - type: script
-        script-content: |
-          echo "Outer-only probe from checks: %job.Checks.outerScopeProbe%"

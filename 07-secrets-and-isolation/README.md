@@ -4,4 +4,4 @@
 
 **Run:** configure the TeamCity project password parameter `demoSecret` with a disposable value, then start `07 Secrets and Isolation`.
 
-**Expected:** the shared job reports that the secret was received without printing it. `Publish` does not see the caller-only value through the callee's `outerScopeProbe` output. Never put the secret value in YAML or logs.
+**Expected:** the shared job reports that the secret was received without printing it. Its log shows `teamcity.pipeline.call.output.outerScopeProbe` as undefined; the callee did not receive the caller-only `outerOnly` value. Never put the secret value in YAML or logs.
