@@ -14,7 +14,7 @@ Small, runnable YAML examples for TeamCity reusable Pipelines. Every case has a 
 8. [Readable preparation failures](08-failures/README.md)
 9. [Status propagation](09-status-propagation/README.md)
 
-The `no-repository-access` failure intentionally references the private repository without credentials. It is expected to fail. Do not put credentials in these files.
+The [no-repository-access](08-failures/no-repository-access/README.md) case targets `Linfar/ci-demo-project`, a private repository outside the configured GitHub App installation, so it is expected to fail. The successful private-source walkthrough uses [`Linfar/reusable-pipelines-private-qa`](https://github.com/Linfar/reusable-pipelines-private-qa). Do not put credentials in these files.
 
 ## Running the examples in the demo
 

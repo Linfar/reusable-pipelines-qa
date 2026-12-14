@@ -1,8 +1,8 @@
 version: 2
 jobs:
-  PrivateChecks:
+  Unavailable:
     uses:
-      repository: https://github.com/Linfar/reusable-pipelines-private-qa
-      path: shared/private-checks.yml
+      repository: https://github.com/Linfar/ci-demo-project
+      path: .teamcity.yml
       ref:
         branch: main
