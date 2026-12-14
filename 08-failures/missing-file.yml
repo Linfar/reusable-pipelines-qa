@@ -5,4 +5,4 @@ jobs:
       repository: https://github.com/Linfar/reusable-pipelines-qa
       path: shared/does-not-exist.yml
       ref:
-        branch: main
+        commit: 44f4b1805c496872bf9edb0c092b1668275095cf
